@@ -1,17 +1,20 @@
 ---
 format:
-  elsevier-pdf:
+  pdf:
+    template: cas-template.tex
+    documentclass: cas-dc
+    classoption:
+      - a4paper
+      - fleqn
+    pdf-engine: pdflatex
     keep-tex: true
-    include-in-header:
-      text: |
-        \usepackage{tcolorbox}
-    journal:
-      name: International Journal of Human-Computer Studies
-      formatting: preprint     
-      model: 3p
-      cite-style: authoryear
+    cite-method: natbib
+    biblio-style: cas-model2-names
+shortauthors: Strain et al.
 params:
   eval_models: true
+  
+anonymous: true
 
 knitr:
   opts_chunk:
@@ -76,6 +79,11 @@ keywords:
   - donation behaviour
   - scatterplot
   - crowdsourced
+  
+highlights:
+  - Scatterplots optimised for correlation perception influence donation allocation behaviour.
+  - Perceptual visualisation effects extend to financial decisions.
+  - Fully reproducible crowdsourced online study with executable manuscript and open data.
 
 abstract: |
   Can optimising scatterplots to support correlation perception also influence 
@@ -706,12 +714,12 @@ Docker container [@boettiger_2015] that reproduces the computational environment
 in which the paper was written. By capturing package versions and dependencies 
 using the `renv` package [@ushey_2026] in R, this container allows for full 
 replication of all stimuli, figures, analyses, and the paper itself. Ethical 
-approval was granted by the University of Manchester's Proportionate University
-Research Ethics Committee (Reference: 2026-26031-46636).
+approval was granted by the institutional ethics panel and has been withheld
+for anonymous peer review.
 
-[^1]: https://osf.io/bmg5z
+[^1]: \url{https://osf.io/bmg5z/overview?view_only=bf13e77a9df849709919a2a9d6501d4b}
 
-[^2]: https://github.com/gjpstrain/behaviour_change_correlation_viz_type
+[^2]: \url{CHANGE ME SOON}
 
 ## Modelling {#sec-modelling}
 
@@ -806,17 +814,17 @@ stimulus.
   \centering
     \begin{subfigure}[t]{0.3\textwidth}
       \includegraphics[width=\linewidth]{stimuli/charity_templates/dog_rescue.png}
-      \caption{Dog Rescue and Re-housing Charity.}
+      \caption{Dog Rescue and Re-housing.}
     \end{subfigure}
 \hfill
     \begin{subfigure}[t]{0.3\textwidth}
       \includegraphics[width=\linewidth]{stimuli/charity_templates/greener_world.png}
-      \caption{Environmental Protection Charity.}
+      \caption{Environmental Protection.}
     \end{subfigure}
 \hfill
     \begin{subfigure}[t]{0.3\textwidth}
       \includegraphics[width=\linewidth]{stimuli/charity_templates/samaritans.png}
-      \caption{Mental Health Helpline Charity.}
+      \caption{Mental Health Helpline.}
     \end{subfigure}
   \caption{Charity templates based on the three selected fictional charities.}
   \label{fig-templates}
@@ -915,7 +923,7 @@ ggarrange(row_1, row_2, ncol = 1, heights = c(1.2, 1)) # put rows together
 
 We employed a fully within-subjects design. With 18 unique plots 
 (3 charities $\times$ 3 correlation values $\times$ 2 plot types), all
-unique combinations would result in $\binom{18}{2} = 153$ pairs. To 
+unique combinations would result in $\displaystyle\binom{18}{2} = 153$ pairs. To 
 decrease the task load on participants, we removed the 45 trials which
 featured the same charity for a final total of 108 experimental trials. 
 Participants viewed all 108 experimental trials, along with 6 attention 
@@ -923,9 +931,7 @@ check trials, in a fully randomised order. Our dependent variable was the
 amount of money participants assigned to the left and right charity 
 infographics on a per-trial basis, collapsed into a single ratio value.
 The experiment, including all stimuli, materials, and instructions, is
-hosted on GitLab[^3].
-
-[^3]: https://pavlovia.org/Strain/donation_behaviour
+hosted on GitLab. The address is withheld to preserve anonymity.
 
 ## Procedure {#sec-procedure}
 
@@ -985,9 +991,7 @@ knitr::include_graphics("graphics/example_trial.png")
 ## Participants {#sec-participants}
 
 Participants were recruited using @prolific. English fluency and 
-normal or corrected-to-normal vision were required, as well as having not 
-previously taken part in any of the research team's previous studies into 
-scatterplot visualisations [@strain_2023; @strain_2023a; @strain_2024; @strain_2025]. In an effort to 
+normal or corrected-to-normal vision were required. In an effort to 
 improve data quality, strict pre-screening criteria were also employed 
 [@peer_2021]; participants were required to have previously completed at 
 least 100 studies on the platform, and were required to have been accepted 
@@ -1107,8 +1111,8 @@ how mean donation amounts change over the three charity rankings.
 #| include: true
 #| fig-cap: "Mean donation allocation amounts plotted by (a) Likert ratings, averaged across each charity rank, and (b) charity rank, averaged across all Likert ratings. 95\\% Confidence Intervals are included as error bars. In line with H\\textsubscript{1}, donation amounts increase with participants' ratings of charity importance and as participants rank charities more highly."
 #| fig-subcap:
-#|   - "Mean donation allocation amounts plotted by Likert ratings."
-#|   - "Mean donation allocation amounts plotted by charity rank."
+#|   - "By Likert rating."
+#|   - "By charity rank."
 #| layout-ncol: 2
 #| fig-env: "figure*"
 
@@ -1721,9 +1725,13 @@ previously been shown to influence correlation perception and belief-updating ca
 also have effects on financial choices, and should be further studied as a low-cost way of
 influencing behaviour.
 
+::: {.content-visible unless-meta="anonymous"}
+
 # CRediT authorship contribution statement {.unnumbered}
 
 Gabriel Strain: Conceptualization, Data curation, Formal analysis, Investigation, Methodology, Project administration, Resources, Software, Visualization, Writing - Original Draft, Writing - Review & Editing; Aadityaa Mehrotra: Conceptualization, Resources, Writing - Review & Editing; Paul A. Warren: Conceptualization, Supervision, Writing - Review & Editing; Caroline Jay: Conceptualization, Supervision, Writing - Review & Editing; Andrew J. Stewart: Conceptualization, Supervision, Validation, Writing - Review & Editing.
+
+:::
 
 # Declaration of generative AI and AI-assisted technologies in the manuscript preparation process. {.unnumbered}
 
@@ -1731,9 +1739,13 @@ During the preparation of this work the authors used Claude and Microsoft Copilo
 to debug analysis code. After using this tool/service, the authors reviewed and edited
 the content as needed and take full responsibility for the content of the published article.
 
+::: {.content-visible unless-meta="anonymous"}
+
 # Acknowledgements {.unnumbered}
 
 This research did not receive any specific grant from funding agencies in the public,
 commercial, or not-for-profit sectors.
+
+:::
 
 # References {.unnumbered}

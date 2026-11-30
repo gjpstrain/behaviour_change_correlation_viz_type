@@ -1,0 +1,43 @@
+---
+format:
+  pdf:
+    pdf-engine: pdflatex
+    geometry: margin=25mm
+    documentclass: article
+    fontsize: 11pt
+    colorlinks: true
+    keep-tex: true
+title: ""
+---
+
+# Using Data Visualisation to Influence Donation Behaviour {.unnumbered}
+
+## Authors {.unnumbered}
+
+**Gabriel Strain**\textsuperscript{a,*}, **Aadityaa Mehrotra**\textsuperscript{a}, **Paul A. Warren**\textsuperscript{b}, **Caroline Jay**\textsuperscript{a}, **Andrew J. Stewart**\textsuperscript{a}
+
+## Affiliations {.unnumbered}
+
+\textsuperscript{a} Department of Computer Science, Faculty of Science and Engineering, University of Manchester, Oxford Road, Manchester, M13 9PL, United Kingdom.
+
+\textsuperscript{b} Division of Psychology, Communication and Human Neuroscience, School of Health Sciences, Faculty of Biology, Medicine, and Health, University of Manchester, Oxford Road, Manchester, M13 9PL, United Kingdom.
+
+## Corresponding author {.unnumbered}
+
+\textsuperscript{*} **Gabriel Strain**  
+Department of Computer Science, Faculty of Science and Engineering  
+University of Manchester  
+Oxford Road, Manchester, M13 9PL, United Kingdom  
+Email: [gabriel.strain@manchester.ac.uk](mailto:gabriel.strain@manchester.ac.uk)
+
+## ORCID identifiers {.unnumbered}
+
+- Gabriel Strain: 0000-0002-4769-9221
+- Aadityaa Mehrotra: 0009-0003-9344-6000
+- Paul A. Warren: 0000-0002-4071-7650
+- Caroline Jay: 0000-0002-6080-1382
+- Andrew J. Stewart: 0000-0002-9795-4104
+
+## CRediT authorship contribution statement {.unnumbered}
+
+**Gabriel Strain:** Conceptualization, Data curation, Formal analysis, Investigation, Methodology, Project administration, Resources, Software, Visualization, Writing - Original Draft, Writing - Review & Editing; **Aadityaa Mehrotra:** Conceptualization, Resources, Writing - Review & Editing; **Paul A. Warren:** Conceptualization, Supervision, Writing - Review & Editing; **Caroline Jay:** Conceptualization, Supervision, Writing - Review & Editing; **Andrew J. Stewart:** Conceptualization, Supervision, Validation, Writing - Review & Editing.

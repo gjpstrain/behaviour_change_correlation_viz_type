@@ -1,114 +1,42 @@
-% Options for packages loaded elsewhere
-% Options for packages loaded elsewhere
-\PassOptionsToPackage{unicode}{hyperref}
-\PassOptionsToPackage{hyphens}{url}
-\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
-%
-\documentclass[
-  authoryear,
-  preprint,
-  3p]{elsarticle}
-\usepackage{xcolor}
-\usepackage{amsmath,amssymb}
-\setcounter{secnumdepth}{5}
-\usepackage{iftex}
-\ifPDFTeX
-  \usepackage[T1]{fontenc}
-  \usepackage[utf8]{inputenc}
-  \usepackage{textcomp} % provide euro and other symbols
-\else % if luatex or xetex
-  \usepackage{unicode-math} % this also loads fontspec
-  \defaultfontfeatures{Scale=MatchLowercase}
-  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
-\fi
-\usepackage{lmodern}
-\ifPDFTeX\else
-  % xetex/luatex font selection
-\fi
-% Use upquote if available, for straight quotes in verbatim environments
-\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
-\IfFileExists{microtype.sty}{% use microtype if available
-  \usepackage[]{microtype}
-  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
-}{}
-\makeatletter
-\@ifundefined{KOMAClassName}{% if non-KOMA class
-  \IfFileExists{parskip.sty}{%
-    \usepackage{parskip}
-  }{% else
-    \setlength{\parindent}{0pt}
-    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
-}{% if KOMA class
-  \KOMAoptions{parskip=half}}
-\makeatother
-% Make \paragraph and \subparagraph free-standing
-\makeatletter
-\ifx\paragraph\undefined\else
-  \let\oldparagraph\paragraph
-  \renewcommand{\paragraph}{
-    \@ifstar
-      \xxxParagraphStar
-      \xxxParagraphNoStar
-  }
-  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
-  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
-\fi
-\ifx\subparagraph\undefined\else
-  \let\oldsubparagraph\subparagraph
-  \renewcommand{\subparagraph}{
-    \@ifstar
-      \xxxSubParagraphStar
-      \xxxSubParagraphNoStar
-  }
-  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
-  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
-\fi
-\makeatother
-
-
-\usepackage{longtable,booktabs,array}
-\newcounter{none} % for unnumbered tables
-\usepackage{calc} % for calculating minipage widths
-% Correct order of tables after \paragraph or \subparagraph
-\usepackage{etoolbox}
-\makeatletter
-\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
-\makeatother
-% Allow footnotes in longtable head/foot
-\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
-\makesavenoteenv{longtable}
+% Quarto/Pandoc template for Elsevier CAS double-column (cas-dc).
+% Author and affiliation details are read from the Quarto YAML.
+\documentclass[a4paper,fleqn]{cas-dc}
+\usepackage[authoryear]{natbib}
+\usepackage{tcolorbox}
 \usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{etoolbox}
+\usepackage{float}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{fancyvrb}
+\usepackage{framed}
+\usepackage{upquote}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{bookmark}
+\usepackage{url}
+\usepackage{cleveref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\providecommand{\pandocunbounded}[1]{#1}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\real}[1]{#1}
+\providecommand{\strut}{\rule[-.3\baselineskip]{0pt}{\baselineskip}}
+\setlength{\emergencystretch}{3em}
 \makeatletter
-\newsavebox\pandoc@box
-\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
-  \sbox\pandoc@box{#1}%
-  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
-  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
-  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
-  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
-  \else\usebox{\pandoc@box}%
-  \fi%
-}
-% Set default figure placement to htbp
-\def\fps@figure{htbp}
+\@ifundefined{Shaded}{\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}}{}
 \makeatother
-
-
-
-
-
-\setlength{\emergencystretch}{3em} % prevent overfull lines
-
-\providecommand{\tightlist}{%
-  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-
-
-
- 
-\usepackage[]{natbib}
-\bibliographystyle{elsarticle-harv}
-
-
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{array}
@@ -124,7 +52,6 @@
 \usepackage[normalem]{ulem}
 \usepackage{makecell}
 \usepackage{xcolor}
-\usepackage{tcolorbox}
 \makeatletter
 \@ifpackageloaded{caption}{}{\usepackage{caption}}
 \AtBeginDocument{%
@@ -166,70 +93,19 @@
 \@ifpackageloaded{caption}{}{\usepackage{caption}}
 \@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
 \makeatother
-\journal{International Journal of Human-Computer Studies}
-\usepackage{bookmark}
-\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
-\urlstyle{same}
-% fallback for those not using the hyperref driver hyperxmp:
-\makeatletter
-\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
-\makeatother
-\hypersetup{
-  pdftitle={Using Data Visualisation to Influence Donation Behaviour},
-  pdfauthor={Gabriel Strain; Aadityaa Mehrotra; Paul A. Warren; Caroline Jay; Andrew J. Stewart},
-  pdfkeywords={\xmpquote{donation
-behaviour}, \xmpquote{scatterplot}, \xmpquote{crowdsourced}},
-  colorlinks=true,
-  linkcolor={blue},
-  filecolor={Maroon},
-  citecolor={Blue},
-  urlcolor={Blue},
-  pdfcreator={LaTeX via pandoc}}
 
-
-\setlength{\parindent}{6pt}
 \begin{document}
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
 
-\begin{frontmatter}
-\title{Using Data Visualisation to Influence Donation Behaviour}
-\author[1]{Gabriel Strain%
-\corref{cor1}%
-}
- \ead{gabriel.strain@manchester.ac.uk} 
-\author[1]{Aadityaa Mehrotra%
-%
-}
- \ead{aadityaa.mehrotra@student.manchester.ac.uk} 
-\author[2]{Paul A. Warren%
-%
-}
- \ead{paul.warren@manchester.ac.uk} 
-\author[1]{Caroline Jay%
-%
-}
- \ead{caroline.jay@manchester.ac.uk} 
-\author[1]{Andrew J. Stewart%
-%
-}
- \ead{andrew.j.stewart@manchester.ac.uk} 
+\shorttitle{Using Data Visualisation to Influence Donation Behaviour}
+ \shortauthors{Anonymous} 
+\title[mode=title]{Using Data Visualisation to Influence Donation
+Behaviour}
 
-\affiliation[1]{organization={University of Manchester, Department of
-Computer Science, Faculty of Science and
-Engineering},addressline={Oxford Road},city={Manchester},country={United
-Kingdom},countrysep={,},postcode={M13 9PL},postcodesep={}}
-\affiliation[2]{organization={University of Manchester, Division of
-Psychology, Communication and Human Neuroscience, School of Health
-Sciences, Faculty of Biology, Medicine, and Health},addressline={Oxford
-Road},city={Manchester},country={United
-Kingdom},countrysep={,},postcode={M13 9PL},postcodesep={}}
+ % Author information omitted for double-anonymised review. 
 
-\cortext[cor1]{Corresponding author}
-
-
-
-
-
-        
 \begin{abstract}
 Can optimising scatterplots to support correlation perception also
 influence financial decision-making? Previous research has shown that
@@ -248,17 +124,22 @@ for the use of data visualisations in advertising and identify future
 directions for research on behaviour change following exposure to visual
 information.
 \end{abstract}
+\begin{highlights}
+\item Scatterplots optimised for correlation perception influence
+donation allocation behaviour.
+\item Perceptual visualisation effects extend to financial decisions.
+\item Fully reproducible crowdsourced online study with executable
+manuscript and open data.
+\end{highlights}
+\begin{keywords}
+donation behaviour \sep scatterplot \sep crowdsourced
+\end{keywords}
+ 
+\makeatletter 
+\def\printorcid{} 
+\makeatother 
 
-
-
-
-
-\begin{keyword}
-    donation behaviour \sep scatterplot \sep 
-    crowdsourced
-\end{keyword}
-\end{frontmatter}
-    
+\maketitle
 
 \section{Introduction}\label{sec-intro}
 
@@ -545,17 +426,16 @@ participant recruitment and characteristics.
 
 The experiment was conducted according the principles of open and
 reproducible research \citep{ayris_2018}. Hypotheses and analysis plans
-were pre-registered with the Open Science Framework (OSF)\footnote{https://osf.io/bmg5z}.
+were pre-registered with the Open Science Framework (OSF)\footnote{\url{https://osf.io/bmg5z/overview?view_only=bf13e77a9df849709919a2a9d6501d4b}}.
 All data and analysis code are included in a GitHub
-repository\footnote{https://github.com/gjpstrain/behaviour\_change\_correlation\_viz\_type},
-which also contains instructions for building a Docker container
-\citep{boettiger_2015} that reproduces the computational environment in
-which the paper was written. By capturing package versions and
-dependencies using the \texttt{renv} package \citep{ushey_2026} in R,
-this container allows for full replication of all stimuli, figures,
-analyses, and the paper itself. Ethical approval was granted by the
-University of Manchester's Proportionate University Research Ethics
-Committee (Reference: 2026-26031-46636).
+repository\footnote{\url{CHANGE ME SOON}}, which also contains
+instructions for building a Docker container \citep{boettiger_2015} that
+reproduces the computational environment in which the paper was written.
+By capturing package versions and dependencies using the \texttt{renv}
+package \citep{ushey_2026} in R, this container allows for full
+replication of all stimuli, figures, analyses, and the paper itself.
+Ethical approval was granted by the institutional ethics department and
+has been withheld for anonymous peer review.
 
 \subsection{Modelling}\label{sec-modelling}
 
@@ -649,17 +529,17 @@ stimulus.
   \centering
     \begin{subfigure}[t]{0.3\textwidth}
       \includegraphics[width=\linewidth]{stimuli/charity_templates/dog_rescue.png}
-      \caption{Dog Rescue and Re-housing Charity.}
+      \caption{Dog Rescue and Re-housing.}
     \end{subfigure}
 \hfill
     \begin{subfigure}[t]{0.3\textwidth}
       \includegraphics[width=\linewidth]{stimuli/charity_templates/greener_world.png}
-      \caption{Environmental Protection Charity.}
+      \caption{Environmental Protection.}
     \end{subfigure}
 \hfill
     \begin{subfigure}[t]{0.3\textwidth}
       \includegraphics[width=\linewidth]{stimuli/charity_templates/samaritans.png}
-      \caption{Mental Health Helpline Charity.}
+      \caption{Mental Health Helpline.}
     \end{subfigure}
   \caption{Charity templates based on the three selected fictional charities.}
   \label{fig-templates}
@@ -723,15 +603,16 @@ Only the sizes and opacities of points are altered in the top row.}
 
 We employed a fully within-subjects design. With 18 unique plots (3
 charities \(\times\) 3 correlation values \(\times\) 2 plot types), all
-unique combinations would result in \(\binom{18}{2} = 153\) pairs. To
-decrease the task load on participants, we removed the 45 trials which
-featured the same charity for a final total of 108 experimental trials.
-Participants viewed all 108 experimental trials, along with 6 attention
-check trials, in a fully randomised order. Our dependent variable was
-the amount of money participants assigned to the left and right charity
-infographics on a per-trial basis, collapsed into a single ratio value.
-The experiment, including all stimuli, materials, and instructions, is
-hosted on GitLab\footnote{https://pavlovia.org/Strain/donation\_behaviour}.
+unique combinations would result in \(\displaystyle\binom{18}{2} = 153\)
+pairs. To decrease the task load on participants, we removed the 45
+trials which featured the same charity for a final total of 108
+experimental trials. Participants viewed all 108 experimental trials,
+along with 6 attention check trials, in a fully randomised order. Our
+dependent variable was the amount of money participants assigned to the
+left and right charity infographics on a per-trial basis, collapsed into
+a single ratio value. The experiment, including all stimuli, materials,
+and instructions, is hosted on GitLab. The address is withheld to
+preserve anonymity.
 
 \subsection{Procedure}\label{sec-procedure}
 
@@ -799,17 +680,14 @@ and allocation box (D), and the right infographic and allocation box
 \subsection{Participants}\label{sec-participants}
 
 Participants were recruited using \citet{prolific}. English fluency and
-normal or corrected-to-normal vision were required, as well as having
-not previously taken part in any of the research team's previous studies
-into scatterplot visualisations
-\citep{strain_2023, strain_2023a, strain_2024, strain_2025}. In an
-effort to improve data quality, strict pre-screening criteria were also
-employed \citep{peer_2021}; participants were required to have
-previously completed at least 100 studies on the platform, and were
-required to have been accepted on at least 99\% of them. Data were
-collected from 174 participants. 10 failed more than 3 out of 6
-attention checks, meaning their submissions were rejected in accordance
-with our pre-registration\footnote{The pre-registration states that 150
+normal or corrected-to-normal vision were required. In an effort to
+improve data quality, strict pre-screening criteria were also employed
+\citep{peer_2021}; participants were required to have previously
+completed at least 100 studies on the platform, and were required to
+have been accepted on at least 99\% of them. Data were collected from
+174 participants. 10 failed more than 3 out of 6 attention checks,
+meaning their submissions were rejected in accordance with our
+pre-registration\footnote{The pre-registration states that 150
   participants would be recruited. Additional participants were
   recruited due to an oversight before the data were inspected, and for
   full transparency all analyses are done using the full dataset.}. Data
@@ -869,8 +747,7 @@ change over the three charity rankings.
 
 }
 
-\subcaption{\label{fig-donation-lines-1}Mean donation allocation amounts
-plotted by Likert ratings.}
+\subcaption{\label{fig-donation-lines-1}By Likert rating.}
 
 \end{minipage}%
 %
@@ -882,8 +759,7 @@ plotted by Likert ratings.}
 
 }
 
-\subcaption{\label{fig-donation-lines-2}Mean donation allocation amounts
-plotted by charity rank.}
+\subcaption{\label{fig-donation-lines-2}By charity rank.}
 
 \end{minipage}%
 
@@ -1251,19 +1127,6 @@ correlation perception and belief-updating can also have effects on
 financial choices, and should be further studied as a low-cost way of
 influencing behaviour.
 
-\section*{CRediT authorship contribution
-statement}\label{credit-authorship-contribution-statement}
-\addcontentsline{toc}{section}{CRediT authorship contribution statement}
-
-Gabriel Strain: Conceptualization, Data curation, Formal analysis,
-Investigation, Methodology, Project administration, Resources, Software,
-Visualization, Writing - Original Draft, Writing - Review \& Editing;
-Aadityaa Mehrotra: Conceptualization, Resources, Writing - Review \&
-Editing; Paul A. Warren: Conceptualization, Supervision, Writing -
-Review \& Editing; Caroline Jay: Conceptualization, Supervision, Writing
-- Review \& Editing; Andrew J. Stewart: Conceptualization, Supervision,
-Validation, Writing - Review \& Editing.
-
 \section*{Declaration of generative AI and AI-assisted technologies in
 the manuscript preparation
 process.}\label{declaration-of-generative-ai-and-ai-assisted-technologies-in-the-manuscript-preparation-process.}
@@ -1275,16 +1138,6 @@ Microsoft Copilot to debug analysis code. After using this tool/service,
 the authors reviewed and edited the content as needed and take full
 responsibility for the content of the published article.
 
-\section*{Acknowledgements}\label{acknowledgements}
-\addcontentsline{toc}{section}{Acknowledgements}
-
-This research did not receive any specific grant from funding agencies
-in the public, commercial, or not-for-profit sectors.
-
-
-\renewcommand\refname{References}
+\bibliographystyle{cas-model2-names}
 \bibliography{donation_behaviour.bib}
-
-
-
 \end{document}
