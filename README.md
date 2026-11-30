@@ -38,8 +38,6 @@ Opening `donation_behaviour_correlation_viz_type.qmd` and using the 'Knit' butto
 
 IMPORTANT: Models have been cached to increase performance. The cache will not be recognised automatically when using RStudio within the Docker container. eval_models must be set to FALSE in line 14 in order to use the cached models. This will prevent knitr from executing the code for each model, but will 'lazyload' all cached models so they can be used in manuscript generation. Setting eval_models to TRUE in line Y will result in all models being re-generated.
 
-The manuscript was written using the ACM CHI template.
-
 Files used in generating manuscript:
 
  - `donation_behaviour_correlation_viz_type.qmd`: Full Quarto markdown script including text and all code.
@@ -49,18 +47,9 @@ Files used in generating manuscript:
 	- `exp_data_final.csv`: the raw data taken from Pavlovia.
 	- `exp_trials.csv`: the data used to run the experiment.
  - `donation_behaviour.bib` for referencing.
- - `_extensions`: templates etc required for quarto to correctly render manuscript.
 
 Knitting the manuscript may take some time depending on the performance of your computer.
 
 ## Other Files
 
  - `item_preparation.R`: script to generate all experimental items, practice items, and visual masks.
-
-## Experiment Code and Materials
-
- - Experiment: https://pavlovia.org/Strain/donation_behaviour
- 
-## Pre-Registration
-
-Pre-registrations for hypotheses with the OSF can be found here: OSF_link
